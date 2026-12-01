@@ -88,6 +88,7 @@ Daftar ini digunakan untuk memantau status pengerjaan setiap modul dan alur sist
 - [x] *Tambahan:* Persistensi Data ke File (`data.txt`)
 - [x] *Tambahan:* Fitur Status Booking Dinamis ("Sedang Berlangsung")
 - [x] Refactor sesuai aturan tubes (tanpa `break`/`return` di dalam loop, komentar I.S./F.S., parameter `loginAdmin`)
+- [x] *Tambahan:* Kode lapangan dan nama pelanggan tidak peka huruf besar/kecil
 
 ### Rencana Task yang Belum Dikerjakan
 
@@ -154,6 +155,8 @@ Catatan setiap kali ada penyesuaian konsep, penambahan fungsi baru, perubahan st
 | 01/12/2026 | Rafli Nurhidayat | `mll.cpp`, `queue.cpp` | **Aturan Tubes** (dilarang `break`/`return` di dalam perulangan): Menghapus `break`/`return` di dalam perulangan pada `cariLapangan`, `cariBooking`, `tambahBooking`, `hapusBooking`, dan `batalWaitingList`. Diganti dengan flag `bool` (`hasil`, `bentrok`, `ketemu`) di kondisi `while`. |
 | 01/12/2026 | Rafli Nurhidayat | `menu.h`, `menu.cpp` | **Aturan Tubes** (semua subprogram pakai parameter; dilarang `return` di dalam perulangan): `loginAdmin()` diberi parameter `maksPercobaan` sehingga menjadi `loginAdmin(int maksPercobaan)` (dipanggil `loginAdmin(3)`). Pemilihan parameter jumlah percobaan adalah keputusan kelompok, bukan ketentuan aturan. `return` di dalam loop diganti flag `berhasil`. |
 | 01/12/2026 | Rafli Nurhidayat | semua `.cpp` | **Aturan Tubes** (setiap subprogram wajib punya komentar I.S./F.S.): Menambahkan komentar **I.S.** (Initial State) dan **F.S.** (Final State) di atas setiap fungsi. |
+| 01/12/2026 | Rafli Nurhidayat | `fitur.h`, `fitur.cpp`, `menu.cpp` | Menambahkan fungsi `inputInt` dan `inputDouble` agar program tidak *looping* saat input angka diisi huruf (lihat Log Permasalahan). |
+| 01/12/2026 | Rafli Nurhidayat | `mll.h`, `mll.cpp`, `queue.cpp` | Menambahkan fungsi `kapital()` (manual: huruf `a`–`z` diubah ke `A`–`Z`, tanpa library tambahan). **Kode lapangan** selalu disimpan kapital dan dicari tanpa membedakan huruf besar/kecil (`tambahLapangan`, `cariLapangan`, `enqueue`, `batalWaitingList`). **Nama pelanggan** disimpan sesuai ketikan, tetapi dibandingkan dalam huruf kapital (`hapusBooking`, `cariBooking`, `batalWaitingList`). Login tidak berubah. |
 
 ---
 
@@ -213,3 +216,5 @@ Catatan hasil uji coba skenario input untuk memastikan logika percabangan berjal
 | 21 | Batal waiting list node tengah & tail (setelah refactor tanpa `break`) | Antrean Budi, Fani, Gina → batal Fani, lalu Gina | Keduanya `ANTREAN BERHASIL DIBATALKAN!!`, sisa hanya Budi | Sesuai harapan | **Pass** |
 | 22 | Login admin dengan parameter `maksPercobaan` | `loginAdmin(3)`: salah 3×, lalu salah 1× + benar | Gagal: `Anda gagal login 3 kali`. Benar: `Login Berhasil!` dan masuk `menuAdmin` | Sesuai harapan | **Pass** |
 | 23 | Input huruf di tempat angka | Pilihan menu `abc`, harga `Rp1000`, jam `sepuluh` | Muncul `Pilihan salah.` / `HARGA TIDAK VALID!!` / `INPUT TIDAK VALID!!`, program tidak *looping* | Sesuai harapan | **Pass** |
+| 24 | Kode lapangan huruf kecil | Tambah `l01` (sudah ada `L01`), tambah `l05`, booking ke `l01` | `l01` ditolak `KODE SUDAH TERPAKAI!!`; `l05` tersimpan sebagai `L05`; booking ke `l01` berhasil | Sesuai harapan | **Pass** |
+| 25 | Nama pelanggan beda huruf besar/kecil | Booking atas nama `Andi`, cek dengan `andi`, batal dengan `ANDI`; antrean `Budi` dibatalkan dengan `budi` | Booking ditemukan dan berhasil dibatalkan; antrean berhasil dibatalkan; nama tetap tampil `Andi` | Sesuai harapan | **Pass** |
