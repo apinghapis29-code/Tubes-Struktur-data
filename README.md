@@ -180,6 +180,7 @@ Catatan *bug*, *error compiler*, atau kendala logika pointer beserta cara mengat
 | 21/11/2026 | `loginAdmin` gagal *compile* | `return false` ditulis tanpa titik koma di akhir fungsi. | Tambahkan `;` → `return false;`. | Selesai |
 | 21/11/2026 | Setelah 3 kali gagal login, pesan menampilkan "Anda gagal login **0** kali" | Variabel `sisa` (yang sudah dikurangi hingga 0) dipakai untuk mencetak **total percobaan awal**. | Tambahkan variabel `maksPercobaan = 3`, dan gunakan variabel itu saat mencetak pesan penolakan. | Selesai |
 | 01/12/2026 | Saat kode lapangan dobel, muncul `KODE SUDAH TERPAKAI!!` lalu tetap muncul `LAPANGAN BERHASIL DITAMBAHKAN!!` | `if (tambahLapangan(L, data)); {` — ada `;` setelah `if`, sehingga blok pesan sukses selalu dijalankan. | Hapus `;` setelah `if`. | Selesai |
+| 01/12/2026 | Program *looping* terus menampilkan menu setelah harga diisi huruf (mis. `Rp1000`) | `cin >> angka` gagal membaca huruf, sehingga `cin` masuk status *fail*. Semua `cin >>` berikutnya ikut gagal dan `pilihan` tidak pernah berubah. | Tambah fungsi `inputInt` dan `inputDouble` di `fitur.cpp`: jika input bukan angka, panggil `cin.clear()` dan `cin.ignore(1000, '\n')`, lalu kembalikan `false`. Dipakai untuk pilihan menu, harga, jam, dan durasi. | Selesai |
 
 ---
 
@@ -211,3 +212,4 @@ Catatan hasil uji coba skenario input untuk memastikan logika percabangan berjal
 | 20 | Batal booking node tengah & akhir (setelah refactor tanpa `break`) | `L01` berisi Andi 10:00, Cici 14:00, Dodi 16:00 → batal Cici, lalu Dodi | Keduanya `BOOKING BERHASIL DIBATALKAN!!`, sisa hanya Andi | Sesuai harapan | **Pass** |
 | 21 | Batal waiting list node tengah & tail (setelah refactor tanpa `break`) | Antrean Budi, Fani, Gina → batal Fani, lalu Gina | Keduanya `ANTREAN BERHASIL DIBATALKAN!!`, sisa hanya Budi | Sesuai harapan | **Pass** |
 | 22 | Login admin dengan parameter `maksPercobaan` | `loginAdmin(3)`: salah 3×, lalu salah 1× + benar | Gagal: `Anda gagal login 3 kali`. Benar: `Login Berhasil!` dan masuk `menuAdmin` | Sesuai harapan | **Pass** |
+| 23 | Input huruf di tempat angka | Pilihan menu `abc`, harga `Rp1000`, jam `sepuluh` | Muncul `Pilihan salah.` / `HARGA TIDAK VALID!!` / `INPUT TIDAK VALID!!`, program tidak *looping* | Sesuai harapan | **Pass** |
