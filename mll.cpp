@@ -25,6 +25,19 @@ string statusBooking(Booking data) {
     return "Selesai";
 }
 
+// ubah huruf kecil jadi kapital
+// I.S. teks terdefinisi
+// F.S. mengembalikan teks dengan semua huruf a-z diganti A-Z, karakter lain tetap
+string kapital(string teks) {
+    string hasil = teks;
+    for (int i = 0; i < (int)hasil.length(); i++) {
+        if (hasil[i] >= 'a' && hasil[i] <= 'z') {
+            hasil[i] = hasil[i] - 'a' + 'A';
+        }
+    }
+    return hasil;
+}
+
 // bikin MLL kosong
 // I.S. L sembarang
 // F.S. L kosong (firstLapangan = NULL)
@@ -39,7 +52,7 @@ NodeLapangan* cariLapangan(MLL L, string kodeLapangan) {
     NodeLapangan* cek = L.firstLapangan;
     NodeLapangan* hasil = NULL;
     while (cek != NULL && hasil == NULL) {
-        if (cek->info.kodeLapangan == kodeLapangan) {
+        if (cek->info.kodeLapangan == kapital(kodeLapangan)) {
             hasil = cek;
         }
         cek = cek->next;
@@ -51,6 +64,9 @@ NodeLapangan* cariLapangan(MLL L, string kodeLapangan) {
 // I.S. L terdefinisi, data lapangan terisi
 // F.S. jika kode belum dipakai, data masuk di akhir list lapangan dan return true; jika dobel, L tetap dan return false
 bool tambahLapangan(MLL &L, Lapangan data) {
+    // kode selalu disimpan kapital
+    data.kodeLapangan = kapital(data.kodeLapangan);
+
     // cek dulu, kode jangan sampai dobel
     if (cariLapangan(L, data.kodeLapangan) != NULL) {
         cout << "KODE SUDAH TERPAKAI!!" << endl;
@@ -217,7 +233,7 @@ bool hapusBooking(MLL &L, string namaPelanggan, string kodeLapangan, string tang
     bool ketemu = false;
 
     while (hapus != NULL && !ketemu) {
-        if (hapus->info.namaPelanggan == namaPelanggan &&
+        if (kapital(hapus->info.namaPelanggan) == kapital(namaPelanggan) &&
             hapus->info.tanggal == tanggal &&
             hapus->info.jamMulai == jamMulai) {
             ketemu = true;
@@ -256,7 +272,7 @@ NodeBooking* cariBooking(MLL L, string kodeLapangan, string namaPelanggan, strin
     NodeBooking* cek = lapangan->firstBooking;
     NodeBooking* hasil = NULL;
     while (cek != NULL && hasil == NULL) {
-        if (cek->info.namaPelanggan == namaPelanggan &&
+        if (kapital(cek->info.namaPelanggan) == kapital(namaPelanggan) &&
             cek->info.tanggal == tanggal &&
             cek->info.jamMulai == jamMulai) {
             hasil = cek;

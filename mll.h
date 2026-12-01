@@ -54,4 +54,7 @@ bool cekBooking(MLL L, string namaPelanggan, string kodeLapangan, string tanggal
 void tampilkanBooking(MLL L, string kodeLapangan);
 string statusBooking(Booking data);
 
+// bantu: samakan huruf besar/kecil
+string kapital(string teks);
+
 #endif

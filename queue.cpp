@@ -21,7 +21,7 @@ bool isEmpty(Queue Q) {
 // F.S. node baru (kodeLapangan, data) masuk di belakang Q (tail)
 void enqueue(Queue &Q, string kodeLapangan, Booking data) {
     NodeQueue* baru = new NodeQueue;
-    baru->kodeLapangan = kodeLapangan;
+    baru->kodeLapangan = kapital(kodeLapangan);
     baru->info = data;
     baru->next = NULL;
 
@@ -77,8 +77,8 @@ bool batalWaitingList(Queue &Q, string kodeLapangan, string namaPelanggan) {
     bool ketemu = false;
 
     while (hapus != NULL && !ketemu) {
-        if (hapus->info.namaPelanggan == namaPelanggan &&
-            hapus->kodeLapangan == kodeLapangan) {
+        if (kapital(hapus->info.namaPelanggan) == kapital(namaPelanggan) &&
+            hapus->kodeLapangan == kapital(kodeLapangan)) {
             ketemu = true;
         } else {
             sebelum = hapus;
