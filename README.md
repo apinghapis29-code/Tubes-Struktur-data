@@ -19,10 +19,14 @@
 ArenaGo/
 ├── assets/
 │   └── alur_sistem.png
+├── bst.h          (rencana)
+├── bst.cpp        (rencana)
 ├── mll.h
 ├── mll.cpp
 ├── queue.h
 ├── queue.cpp
+├── stack.h        (rencana)
+├── stack.cpp      (rencana)
 ├── fitur.h
 ├── fitur.cpp
 ├── menu.h
@@ -85,6 +89,47 @@ Daftar ini digunakan untuk memantau status pengerjaan setiap modul dan alur sist
 - [x] *Tambahan:* Fitur Status Booking Dinamis ("Sedang Berlangsung")
 - [x] Refactor sesuai aturan tubes (tanpa `break`/`return` di dalam loop, komentar I.S./F.S., parameter `loginAdmin`)
 
+### Rencana Task yang Belum Dikerjakan
+
+Task di bawah ini menyesuaikan kode dengan proposal: lapangan disimpan di **BST**, MLL berbentuk **Pelanggan → Booking**, dan riwayat pembatalan memakai **Stack**. Setiap fungsi baru tetap wajib mengikuti aturan tubes (tanpa `break`/`return` di dalam loop, pakai parameter, komentar I.S./F.S.).
+
+**A. Struktur Data Utama**
+
+| No | Task | File | Status |
+| :--- | :--- | :--- | :--- |
+| A1 | BST lapangan dengan key kode lapangan (insert, search, delete, traversal *inorder*), menggantikan list lapangan di MLL | `bst.h`, `bst.cpp` | Belum |
+| A2 | Ubah MLL menjadi Parent **Pelanggan** (ID, nama, telp; *insert first*) dan Child **Booking** (ID booking, kode lapangan, tanggal, jam, durasi; *insert last*). Info lapangan diambil dari BST lewat kode. | `mll.h`, `mll.cpp` | Belum |
+| A3 | Stack riwayat pembatalan (push saat booking dibatalkan, lihat riwayat terbaru) | `stack.h`, `stack.cpp` | Belum |
+| A4 | Integrasi BST, MLL baru, Queue, dan Stack ke menu serta simpan/muat `data.txt` | `main.cpp`, `menu.cpp`, `fitur.cpp` | Belum |
+
+**B. Fitur Umum**
+
+| No | Task | Status |
+| :--- | :--- | :--- |
+| B1 | Tambah pelanggan | Belum |
+| B2 | Hapus pelanggan (beserta booking-nya) | Belum |
+| B3 | Cari lapangan berdasarkan kode (dari BST) | Belum |
+| B4 | Tampilkan semua pelanggan beserta booking-nya | Belum |
+
+**C. Fitur Khusus**
+
+| No | Task | Status |
+| :--- | :--- | :--- |
+| C1 | Cek ketersediaan lapangan pada tanggal dan jam tertentu | Belum |
+| C2 | Pelanggan dengan booking terbanyak | Belum |
+| C3 | Lapangan yang paling sering dibooking | Belum |
+| C4 | Lihat riwayat pembatalan terbaru (Stack) | Belum |
+
+**D. Fitur Opsional**
+
+| No | Task | Status |
+| :--- | :--- | :--- |
+| D1 | Daftar lapangan yang belum pernah dibooking | Belum |
+| D2 | Total pendapatan dari semua booking | Belum |
+| D3 | Filter lapangan berdasarkan jenis olahraga | Belum |
+
+**Urutan Pengerjaan:** A1 → A2 → A3 → A4 → B → C → D. Fitur B dan C bergantung pada BST dan MLL baru, jadi dikerjakan setelah A selesai.
+
 ---
 
 ## 2. Log Perubahan dan Penambahan
@@ -106,9 +151,9 @@ Catatan setiap kali ada penyesuaian konsep, penambahan fungsi baru, perubahan st
 | 21/11/2026 | Danar Prastika O.R. | `mll.cpp`, `fitur.cpp` | Memisahkan *concern*: pesan konfirmasi (`LAPANGAN BERHASIL DITAMBAHKAN`, `BOOKING BERHASIL`) dipindah dari fungsi inti ke fungsi menu, agar saat program memuat data dari file tidak muncul *noise* di layar. |
 | 22/11/2026 | Rafli Nurhidayat | `mll.h`, `mll.cpp` | **Revisi Dosen:** Menambahkan fungsi `statusBooking()` yang membandingkan tanggal & jam booking dengan waktu sekarang (`<ctime>`). Status: `Akan Datang`, `Sedang Berlangsung`, atau `Selesai`. Ditampilkan sebagai kolom baru di `tampilkanBooking()` dan di detail `cekBooking()`. Status dihitung saat ditampilkan, tidak disimpan ke `data.txt`. |
 | 01/12/2026 | Rafli Nurhidayat | `fitur.cpp` | Memperbaiki bug titik koma setelah `if` di `lapanganBaru` (lihat Log Permasalahan). |
-| 01/12/2026 | Rafli Nurhidayat | `mll.cpp`, `queue.cpp` | **Aturan Tubes:** Menghapus `break`/`return` di dalam perulangan pada `cariLapangan`, `cariBooking`, `tambahBooking`, `hapusBooking`, dan `batalWaitingList`. Diganti dengan flag `bool` (`hasil`, `bentrok`, `ketemu`) di kondisi `while`. |
-| 01/12/2026 | Rafli Nurhidayat | `menu.h`, `menu.cpp` | **Aturan Tubes:** `loginAdmin()` diubah menjadi `loginAdmin(int maksPercobaan)` (dipanggil `loginAdmin(3)`), dan `return` di dalam loop diganti flag `berhasil`. |
-| 01/12/2026 | Rafli Nurhidayat | semua `.cpp` | **Aturan Tubes:** Menambahkan komentar **I.S.** (Initial State) dan **F.S.** (Final State) di atas setiap fungsi. |
+| 01/12/2026 | Rafli Nurhidayat | `mll.cpp`, `queue.cpp` | **Aturan Tubes** (dilarang `break`/`return` di dalam perulangan): Menghapus `break`/`return` di dalam perulangan pada `cariLapangan`, `cariBooking`, `tambahBooking`, `hapusBooking`, dan `batalWaitingList`. Diganti dengan flag `bool` (`hasil`, `bentrok`, `ketemu`) di kondisi `while`. |
+| 01/12/2026 | Rafli Nurhidayat | `menu.h`, `menu.cpp` | **Aturan Tubes** (semua subprogram pakai parameter; dilarang `return` di dalam perulangan): `loginAdmin()` diberi parameter `maksPercobaan` sehingga menjadi `loginAdmin(int maksPercobaan)` (dipanggil `loginAdmin(3)`). Pemilihan parameter jumlah percobaan adalah keputusan kelompok, bukan ketentuan aturan. `return` di dalam loop diganti flag `berhasil`. |
+| 01/12/2026 | Rafli Nurhidayat | semua `.cpp` | **Aturan Tubes** (setiap subprogram wajib punya komentar I.S./F.S.): Menambahkan komentar **I.S.** (Initial State) dan **F.S.** (Final State) di atas setiap fungsi. |
 
 ---
 
