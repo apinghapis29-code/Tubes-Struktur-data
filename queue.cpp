@@ -66,14 +66,14 @@ bool batalWaitingList(Queue &Q, string kodeLapangan, string namaPelanggan) {
     NodeQueue* sebelum = NULL;
     bool ketemu = false;
 
-    while (hapus != NULL) {
+    while (hapus != NULL && !ketemu) {
         if (hapus->info.namaPelanggan == namaPelanggan &&
             hapus->kodeLapangan == kodeLapangan) {
             ketemu = true;
-            break;
+        } else {
+            sebelum = hapus;
+            hapus = hapus->next;
         }
-        sebelum = hapus;
-        hapus = hapus->next;
     }
 
     if (!ketemu) {

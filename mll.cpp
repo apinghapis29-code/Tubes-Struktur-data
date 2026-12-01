@@ -31,13 +31,14 @@ void createMLL(MLL &L) {
 // cari lapangan berdasarkan kode
 NodeLapangan* cariLapangan(MLL L, string kodeLapangan) {
     NodeLapangan* cek = L.firstLapangan;
-    while (cek != NULL) {
+    NodeLapangan* hasil = NULL;
+    while (cek != NULL && hasil == NULL) {
         if (cek->info.kodeLapangan == kodeLapangan) {
-            return cek;
+            hasil = cek;
         }
         cek = cek->next;
     }
-    return NULL;
+    return hasil;
 }
 
 // tambah lapangan (admin)
@@ -148,16 +149,21 @@ bool tambahBooking(MLL &L, string kodeLapangan, Booking data) {
     // cek bentrok jadwal
     int jamSelesai = data.jamMulai + (data.durasi * 60);
     NodeBooking* cek = lapangan->firstBooking;
-    while (cek != NULL) {
+    bool bentrok = false;
+    while (cek != NULL && !bentrok) {
         if (cek->info.tanggal == data.tanggal) {
             int mulaiLama = cek->info.jamMulai;
             int selesaiLama = mulaiLama + (cek->info.durasi * 60);
             if (data.jamMulai < selesaiLama && jamSelesai > mulaiLama) {
-                cout << "JADWAL BENTROK!!" << endl;
-                return false;
+                bentrok = true;
             }
         }
         cek = cek->next;
+    }
+
+    if (bentrok) {
+        cout << "JADWAL BENTROK!!" << endl;
+        return false;
     }
 
     // hitung total harga
@@ -194,15 +200,15 @@ bool hapusBooking(MLL &L, string namaPelanggan, string kodeLapangan, string tang
     NodeBooking* sebelum = NULL;
     bool ketemu = false;
 
-    while (hapus != NULL) {
+    while (hapus != NULL && !ketemu) {
         if (hapus->info.namaPelanggan == namaPelanggan &&
             hapus->info.tanggal == tanggal &&
             hapus->info.jamMulai == jamMulai) {
             ketemu = true;
-            break;
+        } else {
+            sebelum = hapus;
+            hapus = hapus->next;
         }
-        sebelum = hapus;
-        hapus = hapus->next;
     }
 
     if (!ketemu) {
@@ -230,15 +236,16 @@ NodeBooking* cariBooking(MLL L, string kodeLapangan, string namaPelanggan, strin
     }
 
     NodeBooking* cek = lapangan->firstBooking;
-    while (cek != NULL) {
+    NodeBooking* hasil = NULL;
+    while (cek != NULL && hasil == NULL) {
         if (cek->info.namaPelanggan == namaPelanggan &&
             cek->info.tanggal == tanggal &&
             cek->info.jamMulai == jamMulai) {
-            return cek;
+            hasil = cek;
         }
         cek = cek->next;
     }
-    return NULL;
+    return hasil;
 }
 
 // cek booking (tampil detail kalau ada)
