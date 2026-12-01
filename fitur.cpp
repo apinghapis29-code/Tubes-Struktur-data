@@ -25,7 +25,7 @@ void lapanganBaru(MLL &L) {
         return;
     }
 
-    if (tambahLapangan(L, data)); {
+    if (tambahLapangan(L, data)) {
         cout << "LAPANGAN BERHASIL DITAMBAHKAN!!" << endl;
     }
 }
