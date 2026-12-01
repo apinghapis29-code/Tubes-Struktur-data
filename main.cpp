@@ -1,5 +1,7 @@
 #include "menu.h"
 
+// I.S. program belum berjalan
+// F.S. data dimuat dari data.txt, menu dijalankan, lalu data disimpan kembali ke data.txt
 int main() {
     MLL daftarLapangan;
     Queue antrean;

@@ -3,6 +3,8 @@
 #include <ctime>
 
 // status booking dibanding waktu sekarang (tanggal format YYYY-MM-DD)
+// I.S. data booking terdefinisi (tanggal YYYY-MM-DD, jamMulai dalam menit)
+// F.S. mengembalikan "Akan Datang", "Sedang Berlangsung", atau "Selesai" dibanding waktu sekarang
 string statusBooking(Booking data) {
     time_t sekarang = time(NULL);
     tm* waktu = localtime(&sekarang);
@@ -24,11 +26,15 @@ string statusBooking(Booking data) {
 }
 
 // bikin MLL kosong
+// I.S. L sembarang
+// F.S. L kosong (firstLapangan = NULL)
 void createMLL(MLL &L) {
     L.firstLapangan = NULL;
 }
 
 // cari lapangan berdasarkan kode
+// I.S. L terdefinisi, mungkin kosong
+// F.S. mengembalikan alamat lapangan dengan kodeLapangan, NULL jika tidak ada
 NodeLapangan* cariLapangan(MLL L, string kodeLapangan) {
     NodeLapangan* cek = L.firstLapangan;
     NodeLapangan* hasil = NULL;
@@ -42,6 +48,8 @@ NodeLapangan* cariLapangan(MLL L, string kodeLapangan) {
 }
 
 // tambah lapangan (admin)
+// I.S. L terdefinisi, data lapangan terisi
+// F.S. jika kode belum dipakai, data masuk di akhir list lapangan dan return true; jika dobel, L tetap dan return false
 bool tambahLapangan(MLL &L, Lapangan data) {
     // cek dulu, kode jangan sampai dobel
     if (cariLapangan(L, data.kodeLapangan) != NULL) {
@@ -70,6 +78,8 @@ bool tambahLapangan(MLL &L, Lapangan data) {
 }
 
 // hapus lapangan (admin)
+// I.S. L terdefinisi, mungkin kosong
+// F.S. lapangan kodeLapangan beserta semua booking-nya dihapus dan return true; jika tidak ada, L tetap dan return false
 bool hapusLapangan(MLL &L, string kodeLapangan) {
     if (L.firstLapangan == NULL) {
         cout << "BELUM ADA LAPANGAN!!" << endl;
@@ -110,6 +120,8 @@ bool hapusLapangan(MLL &L, string kodeLapangan) {
 }
 
 // tampilkan semua lapangan
+// I.S. L terdefinisi, mungkin kosong
+// F.S. semua lapangan tampil dalam tabel, atau pesan jika kosong
 void tampilkanLapangan(MLL L) {
     if (L.firstLapangan == NULL) {
         cout << "BELUM ADA LAPANGAN!!" << endl;
@@ -138,6 +150,8 @@ void tampilkanLapangan(MLL L) {
 }
 
 // tambah booking (user)
+// I.S. L terdefinisi, data booking terisi (tanpa totalHarga)
+// F.S. jika lapangan ada dan jadwal tidak bentrok, booking masuk di akhir list booking lapangan dengan totalHarga terhitung dan return true; selain itu L tetap dan return false
 bool tambahBooking(MLL &L, string kodeLapangan, Booking data) {
     // cek lapangan ada atau tidak
     NodeLapangan* lapangan = cariLapangan(L, kodeLapangan);
@@ -188,6 +202,8 @@ bool tambahBooking(MLL &L, string kodeLapangan, Booking data) {
 }
 
 // hapus booking (batal)
+// I.S. L terdefinisi
+// F.S. booking yang cocok (nama, tanggal, jam) di lapangan kodeLapangan dihapus dan return true; jika tidak ada, L tetap dan return false
 bool hapusBooking(MLL &L, string namaPelanggan, string kodeLapangan, string tanggal, int jamMulai) {
     NodeLapangan* cek = cariLapangan(L, kodeLapangan);
     if (cek == NULL) {
@@ -229,6 +245,8 @@ bool hapusBooking(MLL &L, string namaPelanggan, string kodeLapangan, string tang
 }
 
 // cari booking
+// I.S. L terdefinisi
+// F.S. mengembalikan alamat booking yang cocok (nama, tanggal, jam) di lapangan kodeLapangan, NULL jika tidak ada
 NodeBooking* cariBooking(MLL L, string kodeLapangan, string namaPelanggan, string tanggal, int jamMulai) {
     NodeLapangan* lapangan = cariLapangan(L, kodeLapangan);
     if (lapangan == NULL) {
@@ -249,6 +267,8 @@ NodeBooking* cariBooking(MLL L, string kodeLapangan, string namaPelanggan, strin
 }
 
 // cek booking (tampil detail kalau ada)
+// I.S. L terdefinisi
+// F.S. detail booking yang cocok tampil dan return true; jika tidak ada, tampil pesan dan return false
 bool cekBooking(MLL L, string namaPelanggan, string kodeLapangan, string tanggal, int jamMulai) {
     NodeBooking* hasil = cariBooking(L, kodeLapangan, namaPelanggan, tanggal, jamMulai);
 
@@ -277,6 +297,8 @@ bool cekBooking(MLL L, string namaPelanggan, string kodeLapangan, string tanggal
 }
 
 // tampilkan semua booking di satu lapangan
+// I.S. L terdefinisi
+// F.S. semua booking di lapangan kodeLapangan tampil dalam tabel beserta status, atau pesan jika lapangan/booking tidak ada
 void tampilkanBooking(MLL L, string kodeLapangan) {
     NodeLapangan* lapangan = cariLapangan(L, kodeLapangan);
     if (lapangan == NULL) {

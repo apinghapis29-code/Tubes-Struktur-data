@@ -1,6 +1,8 @@
 #include "menu.h"
 
 // login admin
+// I.S. maksPercobaan > 0
+// F.S. return true jika username/password benar sebelum percobaan habis, false jika gagal maksPercobaan kali
 bool loginAdmin(int maksPercobaan) {
     string username, password;
     int sisa = maksPercobaan;
@@ -35,6 +37,8 @@ bool loginAdmin(int maksPercobaan) {
 }
 
 // menu utama (pilih role)
+// I.S. L dan Q terdefinisi
+// F.S. user memilih role sampai memilih 0 (keluar); L dan Q berubah sesuai aksi di menu
 void menuUtama(MLL &L, Queue &Q) {
     int pilihan;
 
@@ -64,6 +68,8 @@ void menuUtama(MLL &L, Queue &Q) {
 }
 
 // menu admin
+// I.S. L dan Q terdefinisi, admin sudah login
+// F.S. aksi admin dijalankan sampai memilih 0 (kembali)
 void menuAdmin(MLL &L, Queue &Q) {
     int pilihan;
 
@@ -97,6 +103,8 @@ void menuAdmin(MLL &L, Queue &Q) {
 }
 
 // menu user
+// I.S. L dan Q terdefinisi
+// F.S. aksi user dijalankan sampai memilih 0 (kembali)
 void menuUser(MLL &L, Queue &Q) {
     int pilihan;
     string kode;

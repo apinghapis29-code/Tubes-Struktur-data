@@ -5,6 +5,8 @@
 // ============ ADMIN ============
 
 // tambah lapangan baru
+// I.S. L terdefinisi
+// F.S. lapangan baru dari input admin masuk ke L jika harga valid dan kode belum dipakai
 void lapanganBaru(MLL &L) {
     Lapangan data;
 
@@ -31,6 +33,8 @@ void lapanganBaru(MLL &L) {
 }
 
 // hapus lapangan
+// I.S. L terdefinisi
+// F.S. lapangan pilihan admin terhapus dari L jika ada dan dikonfirmasi
 void hapusLapanganMenu(MLL &L) {
     if (L.firstLapangan == NULL) {
         cout << "BELUM ADA LAPANGAN!!" << endl;
@@ -56,6 +60,8 @@ void hapusLapanganMenu(MLL &L) {
 }
 
 // proses waiting list (admin)
+// I.S. L dan Q terdefinisi
+// F.S. antrean terdepan Q dipindah jadi booking di L jika tidak bentrok; jika bentrok, Q tetap
 void prosesWaitingList(MLL &L, Queue &Q) {
     if (isEmpty(Q)) {
         cout << "WAITING LIST KOSONG!!" << endl;
@@ -84,6 +90,8 @@ void prosesWaitingList(MLL &L, Queue &Q) {
 // ============ USER ============
 
 // booking lapangan
+// I.S. L dan Q terdefinisi
+// F.S. booking dari input user masuk ke L; jika bentrok dan user setuju, masuk ke Q
 void pesanLapangan(MLL &L, Queue &Q) {
     if (L.firstLapangan == NULL) {
         cout << "BELUM ADA LAPANGAN!!" << endl;
@@ -151,6 +159,8 @@ void pesanLapangan(MLL &L, Queue &Q) {
 }
 
 // cek booking
+// I.S. L terdefinisi
+// F.S. detail booking sesuai input user tampil, atau pesan jika tidak ada
 void cekBookingMenu(MLL L) {
     if (L.firstLapangan == NULL) {
         cout << "BELUM ADA LAPANGAN!!" << endl;
@@ -177,6 +187,8 @@ void cekBookingMenu(MLL L) {
 }
 
 // batal booking
+// I.S. L terdefinisi
+// F.S. booking sesuai input user terhapus dari L jika ada dan dikonfirmasi
 void batalBooking(MLL &L) {
     if (L.firstLapangan == NULL) {
         cout << "BELUM ADA LAPANGAN!!" << endl;
@@ -226,6 +238,8 @@ void batalBooking(MLL &L) {
 }
 
 // batal waiting list
+// I.S. Q terdefinisi
+// F.S. antrean sesuai input user terhapus dari Q jika ada dan dikonfirmasi
 void batalWaitingListMenu(Queue &Q) {
     if (isEmpty(Q)) {
         cout << "WAITING LIST KOSONG!!" << endl;
@@ -254,6 +268,8 @@ void batalWaitingListMenu(Queue &Q) {
 }
 
 // simpan data
+// I.S. L dan Q terdefinisi
+// F.S. isi L dan Q tertulis ke data.txt (format TIPE|...)
 void simpanData(MLL L, Queue Q) {
     ofstream file("data.txt");
 
@@ -303,6 +319,8 @@ void simpanData(MLL L, Queue Q) {
 }
 
 // muat data
+// I.S. L dan Q kosong
+// F.S. L dan Q terisi dari data.txt; jika file tidak ada, L dan Q tetap kosong
 void muatData(MLL &L, Queue &Q) {
     ifstream file("data.txt");
 

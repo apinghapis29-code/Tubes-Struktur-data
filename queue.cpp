@@ -2,17 +2,23 @@
 #include <iomanip>
 
 // bikin queue kosong
+// I.S. Q sembarang
+// F.S. Q kosong (head = tail = NULL)
 void createQueue(Queue &Q) {
     Q.head = NULL;
     Q.tail = NULL;
 }
 
 // cek queue kosong
+// I.S. Q terdefinisi
+// F.S. mengembalikan true jika Q kosong
 bool isEmpty(Queue Q) {
     return Q.head == NULL;
 }
 
 // tambah antrean di belakang
+// I.S. Q terdefinisi, mungkin kosong
+// F.S. node baru (kodeLapangan, data) masuk di belakang Q (tail)
 void enqueue(Queue &Q, string kodeLapangan, Booking data) {
     NodeQueue* baru = new NodeQueue;
     baru->kodeLapangan = kodeLapangan;
@@ -33,6 +39,8 @@ void enqueue(Queue &Q, string kodeLapangan, Booking data) {
 }
 
 // keluarkan antrean paling depan
+// I.S. Q terdefinisi, mungkin kosong
+// F.S. jika Q tidak kosong, node terdepan keluar dan isinya disimpan di kodeLapangan dan data; jika kosong, tampil pesan
 void dequeue(Queue &Q, string &kodeLapangan, Booking &data) {
     if (isEmpty(Q)) {
         cout << "WAITING LIST KOSONG!!" << endl;
@@ -55,6 +63,8 @@ void dequeue(Queue &Q, string &kodeLapangan, Booking &data) {
 }
 
 // batal waiting list (user berubah pikiran)
+// I.S. Q terdefinisi, mungkin kosong
+// F.S. node milik namaPelanggan di kodeLapangan dihapus dari Q dan return true; jika tidak ada, Q tetap dan return false
 bool batalWaitingList(Queue &Q, string kodeLapangan, string namaPelanggan) {
     if (isEmpty(Q)) {
         cout << "WAITING LIST KOSONG!!" << endl;
@@ -103,6 +113,8 @@ bool batalWaitingList(Queue &Q, string kodeLapangan, string namaPelanggan) {
 }
 
 // tampilkan semua antrean
+// I.S. Q terdefinisi, mungkin kosong
+// F.S. semua antrean tampil berurutan dari head, atau pesan jika kosong
 void tampilkanAntrean(Queue Q) {
     if (isEmpty(Q)) {
         cout << "WAITING LIST KOSONG!!" << endl;
