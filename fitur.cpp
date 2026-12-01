@@ -2,6 +2,36 @@
 #include <fstream>
 #include <sstream>
 
+// ============ INPUT ANGKA ============
+
+// baca angka bulat dari keyboard
+// I.S. cin menunggu input angka bulat
+// F.S. jika input angka, angka terisi dan return true; jika bukan angka, status error cin dibersihkan, sisa baris dibuang, dan return false
+bool inputInt(int &angka) {
+    bool valid = true;
+    cin >> angka;
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        valid = false;
+    }
+    return valid;
+}
+
+// baca angka desimal dari keyboard
+// I.S. cin menunggu input angka
+// F.S. jika input angka, angka terisi dan return true; jika bukan angka, status error cin dibersihkan, sisa baris dibuang, dan return false
+bool inputDouble(double &angka) {
+    bool valid = true;
+    cin >> angka;
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        valid = false;
+    }
+    return valid;
+}
+
 // ============ ADMIN ============
 
 // tambah lapangan baru
@@ -19,10 +49,10 @@ void lapanganBaru(MLL &L) {
     cout << "Jenis Olahraga : ";
     getline(cin, data.jenisOlahraga);
     cout << "Harga Per Jam  : ";
-    cin >> data.hargaPerJam;
+    bool hargaValid = inputDouble(data.hargaPerJam);
 
     // validasi harga
-    if (data.hargaPerJam <= 0) {
+    if (!hargaValid || data.hargaPerJam <= 0) {
         cout << "HARGA TIDAK VALID!!" << endl;
         return;
     }
@@ -118,12 +148,12 @@ void pesanLapangan(MLL &L, Queue &Q) {
     cout << "Tanggal (2024-12-01) : ";
     getline(cin, data.tanggal);
     cout << "Jam Mulai (0-23)     : ";
-    cin >> jam;
+    bool jamValid = inputInt(jam);
     cout << "Durasi (jam)         : ";
-    cin >> data.durasi;
+    bool durasiValid = inputInt(data.durasi);
 
     // validasi input
-    if (jam < 0 || jam > 23 || data.durasi <= 0) {
+    if (!jamValid || !durasiValid || jam < 0 || jam > 23 || data.durasi <= 0) {
         cout << "INPUT TIDAK VALID!!" << endl;
         return;
     }
@@ -181,7 +211,10 @@ void cekBookingMenu(MLL L) {
     cout << "Tanggal        : ";
     getline(cin, tanggal);
     cout << "Jam Mulai (0-23): ";
-    cin >> jam;
+    if (!inputInt(jam)) {
+        cout << "INPUT TIDAK VALID!!" << endl;
+        return;
+    }
 
     cekBooking(L, nama, kode, tanggal, jam * 60);
 }
@@ -217,7 +250,10 @@ void batalBooking(MLL &L) {
     cout << "Tanggal        : ";
     getline(cin, tanggal);
     cout << "Jam Mulai (0-23): ";
-    cin >> jam;
+    if (!inputInt(jam)) {
+        cout << "INPUT TIDAK VALID!!" << endl;
+        return;
+    }
 
     // cek dulu, tampilkan detail
     bool ada = cekBooking(L, nama, kode, tanggal, jam * 60);

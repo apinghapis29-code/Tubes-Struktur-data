@@ -51,7 +51,9 @@ void menuUtama(MLL &L, Queue &Q) {
         cout << "0. Keluar" << endl;
         cout << "------------------------------" << endl;
         cout << "Pilih: ";
-        cin >> pilihan;
+        if (!inputInt(pilihan)) {
+            pilihan = -1;   // bukan angka, dianggap pilihan salah
+        }
 
         if (pilihan == 1) {
             if (loginAdmin(3)) {
@@ -82,7 +84,9 @@ void menuAdmin(MLL &L, Queue &Q) {
         cout << "5. Proses Waiting List" << endl;
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
-        cin >> pilihan;
+        if (!inputInt(pilihan)) {
+            pilihan = -1;   // bukan angka, dianggap pilihan salah
+        }
 
         if (pilihan == 1) {
             lapanganBaru(L);
@@ -119,7 +123,9 @@ void menuUser(MLL &L, Queue &Q) {
         cout << "6. Lihat Semua Booking di Lapangan" << endl;
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
-        cin >> pilihan;
+        if (!inputInt(pilihan)) {
+            pilihan = -1;   // bukan angka, dianggap pilihan salah
+        }
 
         if (pilihan == 1) {
             tampilkanLapangan(L);

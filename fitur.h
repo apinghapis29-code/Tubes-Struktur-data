@@ -3,6 +3,10 @@
 #include "mll.h"
 #include "queue.h"
 
+// input angka (aman dari input huruf)
+bool inputInt(int &angka);
+bool inputDouble(double &angka);
+
 // admin
 void lapanganBaru(MLL &L);
 void hapusLapanganMenu(MLL &L);
