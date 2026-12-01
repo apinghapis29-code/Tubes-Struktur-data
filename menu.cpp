@@ -1,12 +1,12 @@
 #include "menu.h"
 
 // login admin
-bool loginAdmin() {
+bool loginAdmin(int maksPercobaan) {
     string username, password;
-    int maksPercobaan = 3;
     int sisa = maksPercobaan;
+    bool berhasil = false;
 
-    while (sisa > 0) {
+    while (sisa > 0 && !berhasil) {
         cout << "\n===== LOGIN ADMIN =====" << endl;
         cout << "Username   : ";
         cin >> username;
@@ -17,18 +17,21 @@ bool loginAdmin() {
         if ((username == "ADMIN" && password == "ADMIN123") || 
             (username == "admin" && password == "admin123")) {
             cout << "Login Berhasil!" << endl;
-            return true;
-        }
-
-        sisa--;
-        cout << "Username atau Password salah!!" << endl;
-        if (sisa > 0) {
-            cout << "Sisa percobaan: " << sisa << endl;
+            berhasil = true;
+        } else {
+            sisa--;
+            cout << "Username atau Password salah!!" << endl;
+            if (sisa > 0) {
+                cout << "Sisa percobaan: " << sisa << endl;
+            }
         }
     }
-    cout << "\nAnda gagal login " << maksPercobaan << " kali" << endl;
-    cout << "Kembali ke menu utama" << endl;
-    return false;
+
+    if (!berhasil) {
+        cout << "\nAnda gagal login " << maksPercobaan << " kali" << endl;
+        cout << "Kembali ke menu utama" << endl;
+    }
+    return berhasil;
 }
 
 // menu utama (pilih role)
@@ -47,7 +50,7 @@ void menuUtama(MLL &L, Queue &Q) {
         cin >> pilihan;
 
         if (pilihan == 1) {
-            if (loginAdmin()) {
+            if (loginAdmin(3)) {
                 menuAdmin(L, Q);
             }
         } else if (pilihan == 2) {
