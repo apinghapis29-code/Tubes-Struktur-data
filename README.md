@@ -55,7 +55,7 @@ Bagian ini mencatat masukan dan tugas tambahan yang diberikan dosen saat bimbing
 | No | Tanggal | Catatan dari Dosen | Status |
 | :--- | :--- | :--- | :--- |
 | 1 | 21/11/2026 | Pada daftar booking, perlu ditambahkan keterangan **status** — misalnya kalau jadwalnya sedang berjalan, tampil "Sedang Berlangsung". Jadi user bisa tahu booking mana yang sedang aktif. | **Selesai** |
-| 2 | | | |
+| 2 | 01/12/2026 | Menyesuaikan kode dengan aturan tubes: dilarang `break`/`return` di dalam perulangan, semua subprogram memakai parameter, dan setiap subprogram wajib punya komentar **I.S.** dan **F.S.** | **Selesai** |
 | 3 | | | |
 
 **Keterangan Status:**
@@ -83,6 +83,7 @@ Daftar ini digunakan untuk memantau status pengerjaan setiap modul dan alur sist
 - [x] *Tambahan:* Fitur Cek Booking & Lihat Semua Booking
 - [x] *Tambahan:* Persistensi Data ke File (`data.txt`)
 - [x] *Tambahan:* Fitur Status Booking Dinamis ("Sedang Berlangsung")
+- [x] Refactor sesuai aturan tubes (tanpa `break`/`return` di dalam loop, komentar I.S./F.S., parameter `loginAdmin`)
 
 ---
 
@@ -104,6 +105,10 @@ Catatan setiap kali ada penyesuaian konsep, penambahan fungsi baru, perubahan st
 | 20/11/2026 | Danar Prastika O.R. | `menu.cpp` | Menambahkan batas percobaan login admin (3 kali), dengan hitung mundur sisa percobaan dan pesan penolakan jika gagal. |
 | 21/11/2026 | Danar Prastika O.R. | `mll.cpp`, `fitur.cpp` | Memisahkan *concern*: pesan konfirmasi (`LAPANGAN BERHASIL DITAMBAHKAN`, `BOOKING BERHASIL`) dipindah dari fungsi inti ke fungsi menu, agar saat program memuat data dari file tidak muncul *noise* di layar. |
 | 22/11/2026 | Rafli Nurhidayat | `mll.h`, `mll.cpp` | **Revisi Dosen:** Menambahkan fungsi `statusBooking()` yang membandingkan tanggal & jam booking dengan waktu sekarang (`<ctime>`). Status: `Akan Datang`, `Sedang Berlangsung`, atau `Selesai`. Ditampilkan sebagai kolom baru di `tampilkanBooking()` dan di detail `cekBooking()`. Status dihitung saat ditampilkan, tidak disimpan ke `data.txt`. |
+| 01/12/2026 | Rafli Nurhidayat | `fitur.cpp` | Memperbaiki bug titik koma setelah `if` di `lapanganBaru` (lihat Log Permasalahan). |
+| 01/12/2026 | Rafli Nurhidayat | `mll.cpp`, `queue.cpp` | **Aturan Tubes:** Menghapus `break`/`return` di dalam perulangan pada `cariLapangan`, `cariBooking`, `tambahBooking`, `hapusBooking`, dan `batalWaitingList`. Diganti dengan flag `bool` (`hasil`, `bentrok`, `ketemu`) di kondisi `while`. |
+| 01/12/2026 | Rafli Nurhidayat | `menu.h`, `menu.cpp` | **Aturan Tubes:** `loginAdmin()` diubah menjadi `loginAdmin(int maksPercobaan)` (dipanggil `loginAdmin(3)`), dan `return` di dalam loop diganti flag `berhasil`. |
+| 01/12/2026 | Rafli Nurhidayat | semua `.cpp` | **Aturan Tubes:** Menambahkan komentar **I.S.** (Initial State) dan **F.S.** (Final State) di atas setiap fungsi. |
 
 ---
 
@@ -129,6 +134,7 @@ Catatan *bug*, *error compiler*, atau kendala logika pointer beserta cara mengat
 | 21/11/2026 | `error: too few arguments to function 'void muatData(MLL&, Queue&)'` | `fitur.h` sudah diubah (tambah parameter `Queue`), tetapi `main.cpp` masih memanggil `muatData(daftarLapangan)` dengan 1 argumen. | Ubah pemanggilan di `main.cpp` menjadi `muatData(daftarLapangan, antrean)` dan `simpanData(daftarLapangan, antrean)`. | Selesai |
 | 21/11/2026 | `loginAdmin` gagal *compile* | `return false` ditulis tanpa titik koma di akhir fungsi. | Tambahkan `;` → `return false;`. | Selesai |
 | 21/11/2026 | Setelah 3 kali gagal login, pesan menampilkan "Anda gagal login **0** kali" | Variabel `sisa` (yang sudah dikurangi hingga 0) dipakai untuk mencetak **total percobaan awal**. | Tambahkan variabel `maksPercobaan = 3`, dan gunakan variabel itu saat mencetak pesan penolakan. | Selesai |
+| 01/12/2026 | Saat kode lapangan dobel, muncul `KODE SUDAH TERPAKAI!!` lalu tetap muncul `LAPANGAN BERHASIL DITAMBAHKAN!!` | `if (tambahLapangan(L, data)); {` — ada `;` setelah `if`, sehingga blok pesan sukses selalu dijalankan. | Hapus `;` setelah `if`. | Selesai |
 
 ---
 
@@ -156,3 +162,7 @@ Catatan hasil uji coba skenario input untuk memastikan logika percabangan berjal
 | 16 | Persistensi — simpan & muat | Tambah 2 lapangan + 1 booking + 1 antrean → keluar → jalankan lagi | Semua data muncul kembali saat program dibuka ulang | Sesuai harapan | **Pass** |
 | 17 | Persistensi — nama dengan spasi | Tambah lapangan `Futsal A` (pakai spasi), keluar, jalankan ulang | Nama lapangan tetap `Futsal A`, harga tidak jadi 0 | Sesuai harapan | **Pass** |
 | 18 | Status booking dinamis — "Sedang Berlangsung" | Booking hari ini jam 14:00, durasi 2 jam, dibuka jam 15:00 | Status tampil `Sedang Berlangsung` di kolom baru | Sesuai harapan (booking kemarin `Selesai`, besok `Akan Datang`) | **Pass** |
+| 19 | Tambah lapangan dengan kode dobel | Admin tambah `L01` (sudah ada) | Hanya muncul `KODE SUDAH TERPAKAI!!`, tanpa pesan berhasil | Sesuai harapan | **Pass** |
+| 20 | Batal booking node tengah & akhir (setelah refactor tanpa `break`) | `L01` berisi Andi 10:00, Cici 14:00, Dodi 16:00 → batal Cici, lalu Dodi | Keduanya `BOOKING BERHASIL DIBATALKAN!!`, sisa hanya Andi | Sesuai harapan | **Pass** |
+| 21 | Batal waiting list node tengah & tail (setelah refactor tanpa `break`) | Antrean Budi, Fani, Gina → batal Fani, lalu Gina | Keduanya `ANTREAN BERHASIL DIBATALKAN!!`, sisa hanya Budi | Sesuai harapan | **Pass** |
+| 22 | Login admin dengan parameter `maksPercobaan` | `loginAdmin(3)`: salah 3×, lalu salah 1× + benar | Gagal: `Anda gagal login 3 kali`. Benar: `Login Berhasil!` dan masuk `menuAdmin` | Sesuai harapan | **Pass** |
